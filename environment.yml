@@ -1,0 +1,21 @@
+name: upper-silesia-mining-subsidence
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - rasterio
+  - pyproj
+  - pytorch
+  - pyyaml
+  - jupyterlab
+  - snaphu
+  - pip
+  - pip:
+      - pygeofetch>=2.7.2
+      - pyunwrap-insar
+      - -e /path/to/PhysInSAR[realdata]  # edit: your local clone

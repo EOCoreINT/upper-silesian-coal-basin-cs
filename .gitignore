@@ -1,0 +1,34 @@
+# local settings and credentials
+config.yaml
+.env
+*.netrc
+
+# data and outputs (tens to hundreds of GB; never commit)
+data/
+downloads/
+*.zip
+*.SAFE/
+*.h5
+*.tif
+*.tiff
+*.npz
+*.npy
+*.pt
+*.onnx
+model/
+results/
+ifg_*/
+slc_*/
+orbits/
+*.EOF
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# keep the README figures
+!figures/
+!figures/*.png

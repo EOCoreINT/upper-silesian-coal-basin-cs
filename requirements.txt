@@ -1,0 +1,14 @@
+# PhysInSAR is not on PyPI yet: install it from your local clone first,
+#   pip install -e /path/to/PhysInSAR[realdata]
+# SNAPHU must be on the PATH (conda install -c conda-forge snaphu, or build it from source).
+pygeofetch>=2.7.2
+numpy
+scipy
+pandas
+matplotlib
+rasterio
+pyproj
+torch
+pyyaml
+jupyterlab
+pyunwrap-insar  # optional: the pyunwrap sections

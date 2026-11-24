@@ -1,0 +1,24 @@
+# Local settings for upper-silesia-mining-subsidence. Copy to config.yaml and edit; config.yaml is ignored by git.
+# Every key is optional: a key that is absent (or commented out) keeps the notebook's default.
+# Paths may be absolute or relative to the notebook's folder.
+
+EXTERNAL_DIRS: ["/run/media/<user>/New Volume/Silesian"]
+# WORK_DIR: ...  # default: EXTERNAL_DIRS[0] / "physinsar_silesia"
+# ORBIT_DIR: ...  # default: EXTERNAL_DIRS[0] / "orbits" | cached precise orbits (POEORB); missing ones are fetched
+# DEM_PATH: ...  # default: EXTERNAL_DIRS[0] / "dem" / "dem_clipped.tif" | Copernicus DEM (COP30); downloaded in section 4 if absent
+SEARCH_ARCHIVE: true  # look for dates of the period that are NOT on the drive (needs internet + Copernicus account)
+DOWNLOAD_MISSING: true  # download those dates
+STREAM_CLEANUP: true  # pygeofetch 2.7.2: delete a DOWNLOADED scene (zip + extracted SLC) once all its pairs are saved and verified
+DATES_PER_BATCH: 6  # rolling processing: dates downloaded and processed per batch (disk use ~ batch x 8 GB)
+MIN_FREE_GB: 25.0  # never start a download batch with less free space than this plus the batch itself
+SAVE_PNG: true  # wrapped_phase/coherence/amplitude .png in each pair folder (cheap: drawn after multilooking)
+USE_GPU: true  # coherence on the GPU when cupy works (pygeofetch reports why not otherwise)
+RUN_HOLDOUT: true  # refit both methods without every 6th interferogram and predict the held-out ones
+EGMS_CSV: null  # optional EGMS point time series CSV(s) for this area (section 11), e.g. [Path("EGMS_L2a_175_...csv")]
+RUN_SENSITIVITY: false  # extra fits: default start-up, other seeds, other Fourier scales (slow)
+RUN_PYUNWRAP: true
+PU_CHECKPOINT: "model/ambiguity_net.pt"  # the retrained model bundle (.pt or .onnx), as in the Mexico test
+# PU_REALISTIC_INSAR_DIR: ...  # default: Path.cwd() | folder holding realistic_insar.py (from the training notebooks)
+# S1_IFG_DIR: ...  # default: WORK_DIR / "ifg_unfiltered" | unfiltered interferograms (PhysInSAR needs the raw phase noise)
+# DOWNLOAD_DIR: ...  # default: WORK_DIR / "downloads" | only scenes that were NOT on the drive
+# RESULTS_DIR: ...  # default: WORK_DIR / "results"
